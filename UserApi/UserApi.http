@@ -1,0 +1,50 @@
+@UserApi_HostAddress = http://localhost:5089
+@ApiKey = dev-api-key-12345
+
+### Health check (no API key required)
+GET {{UserApi_HostAddress}}/health
+
+### Get all users
+GET {{UserApi_HostAddress}}/api/users
+X-Api-Key: {{ApiKey}}
+
+### Get user by id
+GET {{UserApi_HostAddress}}/api/users/1
+X-Api-Key: {{ApiKey}}
+
+### Create user
+POST {{UserApi_HostAddress}}/api/users
+X-Api-Key: {{ApiKey}}
+Content-Type: application/json
+
+{
+  "name": "John Smith",
+  "email": "john.smith@example.com",
+  "age": 32
+}
+
+### Update user
+PUT {{UserApi_HostAddress}}/api/users/1
+X-Api-Key: {{ApiKey}}
+Content-Type: application/json
+
+{
+  "name": "Jane Doe Updated",
+  "email": "jane.doe@example.com",
+  "age": 29
+}
+
+### Delete user
+DELETE {{UserApi_HostAddress}}/api/users/2
+X-Api-Key: {{ApiKey}}
+
+### Validation error example
+POST {{UserApi_HostAddress}}/api/users
+X-Api-Key: {{ApiKey}}
+Content-Type: application/json
+
+{
+  "name": "A",
+  "email": "not-an-email",
+  "age": 0
+}
